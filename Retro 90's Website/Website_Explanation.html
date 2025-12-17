@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding HTML, CSS, and JavaScript - A Beginner's Guide</title>
+    <style>
+        @page {
+            margin: 2cm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #fff;
+        }
+        
+        h1 {
+            color: #1e40af;
+            font-size: 32px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+        }
+        
+        h2 {
+            color: #1e40af;
+            font-size: 24px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            page-break-after: avoid;
+        }
+        
+        h3 {
+            color: #3b82f6;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            page-break-after: avoid;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #d63384;
+        }
+        
+        pre {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin: 20px 0;
+            overflow-x: auto;
+            page-break-inside: avoid;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+            color: #333;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        
+        th {
+            background: #1e40af;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9fafb;
+        }
+        
+        .toc {
+            background: #f0f9ff;
+            border: 2px solid #3b82f6;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+            page-break-inside: avoid;
+        }
+        
+        .toc h2 {
+            margin-top: 0;
+            color: #1e40af;
+        }
+        
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .toc li {
+            margin-bottom: 8px;
+        }
+        
+        .toc a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        .example-box {
+            background: #e0f2fe;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            page-break-inside: avoid;
+        }
+        
+        .summary-box {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+            page-break-inside: avoid;
+        }
+        
+        .summary-box h3 {
+            color: #92400e;
+            margin-top: 0;
+        }
+        
+        hr {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            margin: 40px 0;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+            }
+            
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+            
+            pre, table, .example-box, .summary-box {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Understanding HTML, CSS, and JavaScript</h1>
+    <p style="font-size: 18px; color: #666; margin-bottom: 30px;"><strong>A Beginner's Guide Using the Modern Portfolio Website</strong></p>
+    
+    <div class="toc">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li><a href="#introduction">1. Introduction: What Are These Three Languages?</a></li>
+            <li><a href="#html">2. HTML: The Structure</a></li>
+            <li><a href="#css">3. CSS: The Styling</a></li>
+            <li><a href="#javascript">4. JavaScript: The Behavior</a></li>
+            <li><a href="#together">5. How They Work Together</a></li>
+            <li><a href="#examples">6. Real Examples from Your Website</a></li>
+        </ul>
+    </div>
+    
+    <hr>
+    
+    <section id="introduction">
+        <h2>Introduction: What Are These Three Languages?</h2>
+        
+        <p>Think of building a website like building a house:</p>
+        
+        <ul>
+            <li><strong>HTML</strong> is like the <strong>foundation and frame</strong> - it defines what's on the page (walls, rooms, doors)</li>
+            <li><strong>CSS</strong> is like the <strong>paint, furniture, and decorations</strong> - it makes everything look beautiful</li>
+            <li><strong>JavaScript</strong> is like the <strong>electrical system and smart features</strong> - it makes things interactive and dynamic</li>
+        </ul>
+        
+        <p>All three work together to create the website you see in your browser!</p>
+    </section>
+    
+    <hr>
+    
+    <section id="html">
+        <h2>HTML: The Structure</h2>
+        
+        <h3>What is HTML?</h3>
+        <p><strong>HTML</strong> stands for <strong>HyperText Markup Language</strong>. It's the basic structure of every webpage. HTML uses "tags" (words in angle brackets like <code>&lt;div&gt;</code> or <code>&lt;p&gt;</code>) to tell the browser what each part of the page is.</p>
+        
+        <h3>Key Concepts</h3>
+        
+        <p><strong>Tags</strong>: HTML uses tags to mark up content. Most tags come in pairs - an opening tag and a closing tag:</p>
+        <ul>
+            <li><code>&lt;h1&gt;Welcome&lt;/h1&gt;</code> - This is a heading</li>
+            <li><code>&lt;p&gt;Some text&lt;/p&gt;</code> - This is a paragraph</li>
+            <li><code>&lt;div&gt;Content&lt;/div&gt;</code> - This is a container/box</li>
+        </ul>
+        
+        <p><strong>Attributes</strong>: Tags can have attributes that provide additional information:</p>
+        <ul>
+            <li><code>&lt;a href="#home"&gt;Home&lt;/a&gt;</code> - The <code>href</code> attribute tells the link where to go</li>
+            <li><code>&lt;div class="container"&gt;</code> - The <code>class</code> attribute gives the element a name for styling</li>
+        </ul>
+        
+        <h3>Real Example from Your Website</h3>
+        
+        <div class="example-box">
+            <p>Let's look at a section from your <code>retro_90s.html</code> file:</p>
+            <pre><code>&lt;section id="home" class="hero"&gt;
+    &lt;div class="hero-content"&gt;
+        &lt;h1 class="hero-title"&gt;Welcome&lt;/h1&gt;
+        &lt;p class="hero-subtitle"&gt;A modern approach to web design&lt;/p&gt;
+        &lt;p class="hero-description"&gt;Creating elegant solutions...&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            
+            <p><strong>Breaking it down:</strong></p>
+            <ul>
+                <li><code>&lt;section&gt;</code> - This creates a section (like a chapter) on the page</li>
+                <li><code>id="home"</code> - This gives the section a unique ID so we can link to it</li>
+                <li><code>class="hero"</code> - This gives it a class name so CSS can style it</li>
+                <li><code>&lt;h1&gt;</code> - This is the main heading (biggest text)</li>
+                <li><code>&lt;p&gt;</code> - These are paragraphs (regular text)</li>
+            </ul>
+        </div>
+        
+        <h3>Common HTML Elements</h3>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Element</th>
+                    <th>What It Does</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>&lt;html&gt;</code></td>
+                    <td>The root of the entire page</td>
+                    <td><code>&lt;html&gt;...&lt;/html&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;head&gt;</code></td>
+                    <td>Contains page info (title, links to CSS)</td>
+                    <td><code>&lt;head&gt;&lt;title&gt;My Site&lt;/title&gt;&lt;/head&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;body&gt;</code></td>
+                    <td>Contains all visible content</td>
+                    <td><code>&lt;body&gt;&lt;h1&gt;Hello&lt;/h1&gt;&lt;/body&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;header&gt;</code></td>
+                    <td>Top section of the page</td>
+                    <td><code>&lt;header&gt;Navigation&lt;/header&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;nav&gt;</code></td>
+                    <td>Navigation menu</td>
+                    <td><code>&lt;nav&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/nav&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;main&gt;</code></td>
+                    <td>Main content area</td>
+                    <td><code>&lt;main&gt;Content here&lt;/main&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;section&gt;</code></td>
+                    <td>A section of content</td>
+                    <td><code>&lt;section&gt;Features&lt;/section&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;div&gt;</code></td>
+                    <td>A container/box</td>
+                    <td><code>&lt;div class="card"&gt;Card content&lt;/div&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;footer&gt;</code></td>
+                    <td>Bottom section</td>
+                    <td><code>&lt;footer&gt;Copyright info&lt;/footer&gt;</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    
+    <hr>
+    
+    <section id="css">
+        <h2>CSS: The Styling</h2>
+        
+        <h3>What is CSS?</h3>
+        <p><strong>CSS</strong> stands for <strong>Cascading Style Sheets</strong>. It's what makes websites look beautiful! CSS controls:</p>
+        <ul>
+            <li>Colors</li>
+            <li>Fonts and text sizes</li>
+            <li>Spacing and layout</li>
+            <li>Animations and transitions</li>
+            <li>How things look on different screen sizes</li>
+        </ul>
+        
+        <h3>Key Concepts</h3>
+        
+        <p><strong>Selectors</strong>: CSS uses selectors to target HTML elements:</p>
+        <ul>
+            <li><code>.class-name</code> - Targets elements with that class (e.g., <code>.hero-title</code>)</li>
+            <li><code>#id-name</code> - Targets an element with that ID (e.g., <code>#visitor-counter</code>)</li>
+            <li><code>element-name</code> - Targets all elements of that type (e.g., <code>body</code>, <code>h1</code>)</li>
+        </ul>
+        
+        <p><strong>Properties</strong>: These are the things you can change:</p>
+        <ul>
+            <li><code>color</code> - Text color</li>
+            <li><code>background</code> - Background color</li>
+            <li><code>font-size</code> - Size of text</li>
+            <li><code>padding</code> - Space inside an element</li>
+            <li><code>margin</code> - Space outside an element</li>
+        </ul>
+        
+        <h3>Real Example from Your Website</h3>
+        
+        <div class="example-box">
+            <p>Here's CSS from your <code>retro_90s.css</code> file:</p>
+            <pre><code>.hero-title {
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    animation: fadeInUp 0.8s ease;
+}</code></pre>
+            
+            <p><strong>Breaking it down:</strong></p>
+            <ul>
+                <li><code>.hero-title</code> - This targets any element with the class "hero-title"</li>
+                <li><code>font-size: 64px</code> - Makes the text 64 pixels tall</li>
+                <li><code>font-weight: 700</code> - Makes the text bold</li>
+                <li><code>color: var(--text-primary)</code> - Sets the text color (using a variable)</li>
+                <li><code>margin-bottom: 16px</code> - Adds 16 pixels of space below</li>
+                <li><code>animation: fadeInUp 0.8s ease</code> - Makes it fade in when the page loads</li>
+            </ul>
+        </div>
+        
+        <h3>CSS Variables (A Modern Feature)</h3>
+        <p>Your website uses CSS variables to store colors that can be reused:</p>
+        <pre><code>:root {
+    --primary-blue: #1e40af;
+    --secondary-blue: #3b82f6;
+    --text-primary: #1f2937;
+}</code></pre>
+        <p>This is like creating a color palette! Instead of typing <code>#1e40af</code> everywhere, you can use <code>var(--primary-blue)</code>. If you want to change the color later, you only change it in one place!</p>
+        
+        <h3>Layout with CSS</h3>
+        <p>CSS can arrange elements in different ways:</p>
+        
+        <p><strong>Flexbox</strong> (used in your navbar):</p>
+        <pre><code>.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}</code></pre>
+        <p>This makes the logo and navigation links sit side by side, with space between them.</p>
+        
+        <p><strong>Grid</strong> (used for your feature cards):</p>
+        <pre><code>.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+}</code></pre>
+        <p>This creates a flexible grid that automatically adjusts the number of columns based on screen size.</p>
+        
+        <h3>Responsive Design</h3>
+        <p>Your CSS includes "media queries" that change the layout on smaller screens:</p>
+        <pre><code>@media (max-width: 768px) {
+    .hero-title {
+        font-size: 40px;
+    }
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+        <p>This says: "When the screen is 768 pixels or smaller, make the title smaller and stack the cards in one column instead of multiple."</p>
+    </section>
+    
+    <hr>
+    
+    <section id="javascript">
+        <h2>JavaScript: The Behavior</h2>
+        
+        <h3>What is JavaScript?</h3>
+        <p><strong>JavaScript</strong> (often abbreviated as <strong>JS</strong>) makes websites interactive and dynamic. It can:</p>
+        <ul>
+            <li>Respond to user actions (clicks, scrolling, typing)</li>
+            <li>Change content on the page</li>
+            <li>Animate elements</li>
+            <li>Calculate and update numbers</li>
+            <li>Make things happen automatically</li>
+        </ul>
+        
+        <h3>Key Concepts</h3>
+        
+        <p><strong>Variables</strong>: Store information:</p>
+        <pre><code>let counter = 1337;</code></pre>
+        <p>This creates a variable called <code>counter</code> and sets it to 1337.</p>
+        
+        <p><strong>Functions</strong>: Blocks of code that do something:</p>
+        <pre><code>function animateCounter() {
+    // code that animates the counter
+}</code></pre>
+        
+        <p><strong>Event Listeners</strong>: Wait for something to happen, then do something:</p>
+        <pre><code>link.addEventListener('click', (e) => {
+    // This code runs when the link is clicked
+});</code></pre>
+        
+        <h3>Real Example from Your Website</h3>
+        
+        <div class="example-box">
+            <p>Let's look at the smooth scrolling feature from your <code>retro_90s.js</code> file:</p>
+            <pre><code>document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href');
+        if (targetId.startsWith('#')) {
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    });
+});</code></pre>
+            
+            <p><strong>Breaking it down step by step:</strong></p>
+            <ol>
+                <li><code>document.querySelectorAll('.nav-link')</code> - Finds all navigation links on the page</li>
+                <li><code>.forEach(link => { ... })</code> - Does something to each link</li>
+                <li><code>link.addEventListener('click', ...)</code> - Waits for someone to click the link</li>
+                <li><code>e.preventDefault()</code> - Stops the default link behavior (jumping instantly)</li>
+                <li><code>link.getAttribute('href')</code> - Gets where the link wants to go (like "#home")</li>
+                <li><code>document.querySelector(targetId)</code> - Finds the section with that ID</li>
+                <li><code>scrollIntoView({ behavior: 'smooth' })</code> - Smoothly scrolls to that section</li>
+            </ol>
+            
+            <p><strong>Result</strong>: When you click a navigation link, instead of jumping instantly, the page smoothly scrolls to that section!</p>
+        </div>
+        
+        <h3>Another Example: The Animated Counter</h3>
+        <pre><code>let counter = 1337;
+const counterElement = document.getElementById('visitor-counter');
+const targetCounter = counter + Math.floor(Math.random() * 100) + 50;
+
+function animateCounter() {
+    if (counter < targetCounter) {
+        const increment = Math.ceil((targetCounter - counter) / 10);
+        counter += increment;
+        counterElement.textContent = counter.toLocaleString();
+        requestAnimationFrame(animateCounter);
+    }
+}</code></pre>
+        
+        <p><strong>What this does:</strong></p>
+        <ol>
+            <li>Starts with counter at 1337</li>
+            <li>Picks a random target number (between 1337 and ~1487)</li>
+            <li>Gradually increases the number, showing it count up</li>
+            <li>Updates the display on the page</li>
+            <li>Stops when it reaches the target</li>
+        </ol>
+        
+        <p><strong>Result</strong>: The visitor counter animates and counts up when the page loads!</p>
+        
+        <h3>JavaScript and the DOM</h3>
+        <p><strong>DOM</strong> stands for <strong>Document Object Model</strong>. It's JavaScript's way of talking to the HTML page.</p>
+        <ul>
+            <li><code>document.getElementById('visitor-counter')</code> - Finds an element by its ID</li>
+            <li><code>document.querySelector('.hero-title')</code> - Finds an element by class or tag</li>
+            <li><code>element.textContent = 'New text'</code> - Changes the text inside an element</li>
+            <li><code>element.style.color = 'blue'</code> - Changes the color of an element</li>
+        </ul>
+    </section>
+    
+    <hr>
+    
+    <section id="together">
+        <h2>How They Work Together</h2>
+        
+        <h3>The Flow</h3>
+        <ol>
+            <li><strong>HTML</strong> creates the structure: "Here's a heading, here's a paragraph, here's a button"</li>
+            <li><strong>CSS</strong> styles it: "Make the heading big and blue, center the paragraph, make the button rounded"</li>
+            <li><strong>JavaScript</strong> adds behavior: "When someone clicks the button, change the heading text"</li>
+        </ol>
+        
+        <h3>In Your Website</h3>
+        
+        <p><strong>HTML says:</strong></p>
+        <pre><code>&lt;div class="stat-number" id="visitor-counter"&gt;1,337&lt;/div&gt;</code></pre>
+        <p>"I want a number displayed here, and I'll call it 'visitor-counter'"</p>
+        
+        <p><strong>CSS says:</strong></p>
+        <pre><code>.stat-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--primary-blue);
+}</code></pre>
+        <p>"Make numbers with this class big, bold, and blue"</p>
+        
+        <p><strong>JavaScript says:</strong></p>
+        <pre><code>const counterElement = document.getElementById('visitor-counter');
+counterElement.textContent = counter.toLocaleString();</code></pre>
+        <p>"Find that number element and update it with a new value"</p>
+        
+        <p><strong>Together</strong>: You get a big, blue, animated counter that updates automatically!</p>
+    </section>
+    
+    <hr>
+    
+    <section id="examples">
+        <h2>Real Examples from Your Website</h2>
+        
+        <h3>Example 1: The Navigation Bar</h3>
+        
+        <p><strong>HTML</strong> creates the structure:</p>
+        <pre><code>&lt;nav class="navbar"&gt;
+    &lt;div class="logo"&gt;Portfolio&lt;/div&gt;
+    &lt;ul class="nav-links"&gt;
+        &lt;li&gt;&lt;a href="#home" class="nav-link"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#about" class="nav-link"&gt;About&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+        
+        <p><strong>CSS</strong> styles it:</p>
+        <pre><code>.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 24px 0;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--primary-blue);
+}</code></pre>
+        
+        <p><strong>JavaScript</strong> makes it interactive:</p>
+        <pre><code>document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+        // Smoothly scrolls to the section
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+    });
+});</code></pre>
+        
+        <p><strong>Result</strong>: A navigation bar that's styled nicely and smoothly scrolls when clicked!</p>
+        
+        <h3>Example 2: The Feature Cards</h3>
+        
+        <p><strong>HTML</strong> creates three cards:</p>
+        <pre><code>&lt;div class="feature-card"&gt;
+    &lt;div class="card-icon"&gt;✨&lt;/div&gt;
+    &lt;h3&gt;Modern Design&lt;/h3&gt;
+    &lt;p&gt;Clean, sleek interfaces...&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        
+        <p><strong>CSS</strong> makes them look good and adds hover effects:</p>
+        <pre><code>.feature-card {
+    background: var(--bg-primary);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}</code></pre>
+        
+        <p><strong>JavaScript</strong> makes them fade in when you scroll:</p>
+        <pre><code>const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+});</code></pre>
+        
+        <p><strong>Result</strong>: Cards that look nice, lift up when you hover, and fade in as you scroll!</p>
+    </section>
+    
+    <hr>
+    
+    <div class="summary-box">
+        <h3>Summary</h3>
+        
+        <h4>HTML = Structure</h4>
+        <ul>
+            <li>Defines what's on the page</li>
+            <li>Uses tags like <code>&lt;div&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code></li>
+            <li>Like the skeleton of a building</li>
+        </ul>
+        
+        <h4>CSS = Style</h4>
+        <ul>
+            <li>Makes everything look beautiful</li>
+            <li>Controls colors, fonts, spacing, layout</li>
+            <li>Like the paint and decorations</li>
+        </ul>
+        
+        <h4>JavaScript = Behavior</h4>
+        <ul>
+            <li>Makes things interactive</li>
+            <li>Responds to user actions</li>
+            <li>Updates content dynamically</li>
+            <li>Like the electrical system and smart features</li>
+        </ul>
+        
+        <h4>They Work Together</h4>
+        <ul>
+            <li>HTML provides the foundation</li>
+            <li>CSS makes it beautiful</li>
+            <li>JavaScript makes it interactive</li>
+            <li>All three are needed for a modern website!</li>
+        </ul>
+    </div>
+    
+    <hr>
+    
+    <h2>Tips for Learning More</h2>
+    <ol>
+        <li><strong>Experiment</strong>: Try changing colors in the CSS file and see what happens</li>
+        <li><strong>Inspect</strong>: Right-click on any webpage and select "Inspect" to see the HTML, CSS, and JavaScript</li>
+        <li><strong>Practice</strong>: Start with simple changes - change a color, add some text, modify a number</li>
+        <li><strong>Resources</strong>:
+            <ul>
+                <li>MDN Web Docs (developer.mozilla.org) - Great reference</li>
+                <li>W3Schools (w3schools.com) - Beginner-friendly tutorials</li>
+                <li>Codecademy - Interactive coding lessons</li>
+            </ul>
+        </li>
+    </ol>
+    
+    <p style="margin-top: 30px; font-style: italic; color: #666;"><strong>Remember</strong>: Every website you visit uses these three technologies. Now you understand how they work together to create the web experiences you use every day!</p>
+    
+    <div class="footer">
+        <p><strong>Document created for the Modern Portfolio Website</strong></p>
+        <p>Last updated: 2024</p>
+        <p style="margin-top: 20px; font-size: 0.85em;">To save as PDF: Open this file in your browser, then go to File → Print → Save as PDF</p>
+    </div>
+</body>
+</html>
+
